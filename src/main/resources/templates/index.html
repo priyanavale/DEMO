@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes App</title>
+</head>
+<body>
+
+<h2>Add Note</h2>
+
+<form action="/add" method="post">
+    Title: <input type="text" name="title"><br><br>
+    Content: <textarea name="content"></textarea><br><br>
+    <button type="submit">Add Note</button>
+</form>
+
+<hr>
+
+<h2>All Notes</h2>
+
+<div th:each="note : ${notes}">
+    <h3 th:text="${note.title}"></h3>
+    <p th:text="${note.content}"></p>
+    <a th:href="@{'/delete/' + ${note.id}}">Delete</a>
+    <hr>
+</div>
+
+</body>
+</html>
